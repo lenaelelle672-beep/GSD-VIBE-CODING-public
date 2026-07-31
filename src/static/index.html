@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GSD Project Intelligence | Agent Companion HUD</title>
+    <meta name="description" content="GSD Project Intelligence — Agent Companion Command Center">
+    <link rel="stylesheet" href="/static/style.css?v=10.2">
+</head>
+<body>
+    <div class="space-ambient">
+        <div class="nebula-blob n1"></div>
+        <div class="nebula-blob n2"></div>
+        <div class="nebula-blob n3"></div>
+        <div class="sweep"></div>
+    </div>
+
+    <header class="top-bar">
+        <div class="brand-mini">
+            <span class="icon">◇</span>
+            <span class="title">GSD<span class="accent"> Intelligence</span></span>
+            <span class="ver">Companion</span>
+        </div>
+        <nav class="tab-bar" id="tab-bar"></nav>
+        <div class="top-meta" style="display:flex; align-items:center; gap:15px;">
+            <button id="btn-global-preview" class="preview-btn" title="打开项目预览">打开项目预览</button>
+            <span class="sys-clock" id="sys-clock">--:--:--</span>
+            <div class="g-stats">
+                <span class="g-stat s-total"><em id="st-total">0</em>总</span>
+                <span class="g-stat s-done"><em id="st-done">0</em>完</span>
+                <span class="g-stat s-fail"><em id="st-fail">0</em>错</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-grid">
+        <aside class="cmd-panel">
+            <div class="proj-selector">
+                <label>目标项目</label>
+                <select id="proj-select"><option value="__auto__">🔄 自动分配</option></select>
+            </div>
+            <p class="cmd-label">指令输入</p>
+            <textarea id="mission-prompt" placeholder="输入工单指令，系统会拆分为可跟踪的 GSD 任务。"></textarea>
+            <button id="btn-fire" class="cyber-btn">启动任务 (LAUNCH)</button>
+            <button id="btn-purge" class="cyber-btn secondary">清空本地看板缓存</button>
+            <button id="btn-halt" class="cyber-btn danger">停止当前引擎</button>
+            <button id="btn-new-proj" class="new-proj-btn">+ 新建项目</button>
+            <div class="telemetry">
+                <h4>Runtime</h4>
+                <ul class="tele-list">
+                    <li><span class="tele-dot d-cyan" id="dot-cpu"></span><span>CPU Load</span><span class="tval" id="tval-cpu">0%</span></li>
+                    <li><span class="tele-dot d-amber" id="dot-ram"></span><span>Memory</span><span class="tval" id="tval-ram">0GB</span></li>
+                    <li><span class="tele-dot d-green" id="dot-vram"></span><span>VRAM Net</span><span class="tval" id="tval-vram">IDLE</span></li>
+                    <li><span class="tele-dot d-green" id="dot-event"></span><span>Event Bus</span><span class="tval" id="tval-event">SYNC</span></li>
+                </ul>
+            </div>
+            <div class="free-model-panel">
+                <div class="free-model-header" id="free-model-toggle">
+                    <span>Model Radar · Free</span>
+                    <span class="free-model-count" id="free-model-count">--</span>
+                    <span class="free-model-chevron" id="free-model-chevron">▶</span>
+                </div>
+                <div class="free-model-body" id="free-model-body" style="display:none;">
+                    <div class="free-model-actions">
+                        <button class="cyber-btn sm" id="btn-refresh-models" title="刷新">🔄 刷新</button>
+                        <span class="free-model-updated" id="free-model-updated">--</span>
+                    </div>
+                    <div class="free-model-list" id="free-model-list">
+                        <p style="color:#666;font-size:0.75rem;">加载中...</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="content-area" id="content-area">
+            <div id="project-view">
+                <div class="empty-state" id="empty-state">
+                <div class="e-icon">◇</div>
+                <p>选择项目或启动新任务开始...</p>
+                </div>
+            </div>
+            <div id="standby-view" class="list-view hidden">
+                <h2><span class="lv-icon">🟡</span> 候选区 · Standby</h2>
+                <div id="standby-list"></div>
+                <p style="color:var(--text-sub);font-size:.75rem;margin-top:1rem">暂停中的项目。点击「激活」重新进入看板。</p>
+            </div>
+            <div id="archive-view" class="list-view hidden">
+                <h2><span class="lv-icon">⚪</span> 归档区 · Completed</h2>
+                <div id="archive-list"></div>
+                <p style="color:var(--text-sub);font-size:.75rem;margin-top:1rem">所有任务已完成的项目。可重新激活。</p>
+            </div>
+        </main>
+    </div>
+
+    <button class="log-fab" id="log-fab" title="查看日志面板">📋</button>
+
+    <aside class="log-panel" id="log-panel">
+        <div class="log-header">
+            <span class="log-proj" id="log-proj-name">Project Intelligence</span>
+            <div style="display:flex;gap:6px;align-items:center;">
+                <button class="log-refresh" id="log-refresh" title="手动刷新需求进度">🔄</button>
+                <button class="log-close" id="log-close" title="关闭">✕</button>
+            </div>
+        </div>
+        <div class="log-body" id="log-body-main" style="padding: 10px;">
+            <p class="log-placeholder">选择项目后显示 PRD、Phase、当前任务和阻塞问题。</p>
+        </div>
+    </aside>
+
+    <div id="alert-curtain" class="alert-curtain hidden">
+        <div class="alert-box">
+            <h2 id="alert-title">ALERT</h2>
+            <p id="alert-msg">...</p>
+            <button id="btn-close-alert" class="abtn">确认</button>
+        </div>
+    </div>
+
+    <div id="input-modal" class="alert-curtain hidden">
+        <div class="alert-box">
+            <h2>📁 新建项目</h2>
+            <input type="text" id="input-modal-val" class="modal-input" placeholder="输入项目名称..." />
+            <div style="display:flex;gap:10px;justify-content:flex-end">
+                <button class="abtn ghost" id="input-modal-cancel">取消</button>
+                <button class="abtn" id="input-modal-ok">确认创建</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js?v=10.2"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "projects": [
+    {
+      "name": "demo-project",
+      "path": "/absolute/path/to/demo-project",
+      "description": "Repository managed by the local GSD engine"
+    }
+  ]
+}

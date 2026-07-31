@@ -1,0 +1,99 @@
+.lancedb/
+.backup/
+__pycache__/
+builder_output_preview.md
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+!.env.sample
+.envrc
+.direnv/
+
+# Credentials and signing material
+credentials/
+secrets/
+*credentials*.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+*.iml
+
+# Logs and runtime output
+*.log
+*.log.*
+*.jsonl
+logs/
+*.pid
+
+# Python caches, coverage, and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Node/Bun caches, dependencies, and build output
+node_modules/
+.bun/
+.turbo/
+dist/
+build/
+coverage/
+junit*.xml
+coverage.xml
+
+# Browser/e2e artifacts
+test-results/
+playwright-report/
+blob-report/
+screenshots/
+videos/
+
+# Local application state / generated data
+*.sqlite
+*.sqlite3
+*.db
+*.tmp
+*.temp
+metrics/
+project_registry.json
+.gsd/
+free_model_pool.json
+minimax_test.json
+*.dump
+*.sql.gz
+cookies*.json
+session*.json
+
+# Local agent/session history
+.aider.*
+.sentinel_head
+autopilot_history.json
+autopilot_queue.json
+urgent_queue.json
+src/autopilot_queue.json
+
+# Local sandboxes and scratch workspaces
+aider_test_lab/
+sandbox*/
+src/sandbox*/
+scratch/
+
+# Optional locally installed browser binary
+/lightpanda
